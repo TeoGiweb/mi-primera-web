@@ -2,129 +2,241 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi primera web</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: white;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #26304a;
-    }
-
-    header h2 {
-      color: #8b9cff;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 25px;
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 60px 20px;
-    }
-
-    .content {
-      max-width: 750px;
-    }
-
-    .tag {
-      color: #a5b4fc;
-      background: #20294b;
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 30px;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.1;
-      margin-bottom: 25px;
-    }
-
-    h1 span {
-      color: #8b9cff;
-    }
-
-    p {
-      color: #aab3c8;
-      font-size: 18px;
-      line-height: 1.7;
-      margin-bottom: 35px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #6577ff;
-      color: white;
-      text-decoration: none;
-      padding: 16px 28px;
-      border-radius: 12px;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #75809b;
-      border-top: 1px solid #26304a;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fútbol360 | Noticias, fichajes y fútbol internacional</title>
+<meta name="description" content="Toda la actualidad del fútbol mundial. Noticias, fichajes, Champions League, LaLiga, Premier League, Serie A, Bundesliga y Ligue 1.">
+<meta name="keywords" content="fútbol, noticias fútbol, fichajes, Champions League, LaLiga, Premier League, Mbappé, Lamine Yamal">
+<meta name="author" content="Fútbol360">
+<meta name="theme-color" content="#080d13">
+<link rel="canonical" href="https://teogiweb.github.io/mi-primera-web/">
+<meta property="og:title" content="Fútbol360 | El fútbol mundial">
+<meta property="og:description" content="Noticias, estrellas, fichajes y todas las grandes competiciones.">
+<meta property="og:type" content="website">
+<style>
+:root {
+  --bg:#080d13;
+  --panel:#111923;
+  --panel2:#17222e;
+  --text:#f4f7fa;
+  --muted:#9ba8b7;
+  --green:#b7f45c;
+  --line:#263341;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.container{width:min(1200px,92%);margin:auto}
+.topline{height:4px;background:var(--green)}
+header{position:sticky;top:0;z-index:20;background:rgba(8,13,19,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.head{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:29px;font-weight:950;letter-spacing:-1.5px}
+.logo span{color:var(--green)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:23px;align-items:center}
+nav a{font-size:13px;color:#d3dce5;font-weight:700}
+nav a:hover{color:var(--green)}
+.live{background:var(--green);color:#111;padding:10px 15px;border-radius:5px;font-weight:900;font-size:12px}
+.mobilemenu{display:none;background:none;border:0;color:white;font-size:25px}
+.leagues{border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}
+.leagues .container{display:flex;gap:28px;padding:15px 0}
+.leagues a{font-size:12px;font-weight:800;color:#bac5d0}
+.leagues a:hover{color:var(--green)}
+.section-label{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--green);margin-bottom:17px}
+.hero{padding:38px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
+.hero-main{height:440px;position:relative;border-radius:12px;overflow:hidden;background:#18232c}
+.hero-main img,.story img,.player img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-main:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent 75%)}
+.hero-content{position:absolute;z-index:2;bottom:30px;left:30px;right:25px}
+.tag{display:inline-block;background:var(--green);color:#101710;font-size:10px;font-weight:900;padding:7px 10px;border-radius:3px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,4vw,49px);line-height:1.06;max-width:700px;margin-bottom:12px}
+.hero-content p{color:#c9d1d9;font-size:13px;line-height:1.6}
+.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+.story{position:relative;border-radius:10px;overflow:hidden;background:var(--panel);min-height:200px}
+.story:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 80%)}
+.story-content{position:absolute;bottom:18px;left:19px;right:15px;z-index:2}
+.story h2{font-size:20px;line-height:1.2}
+.story-content small{color:var(--green);font-weight:900;font-size:10px}
+section{padding:38px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}
+.section-head h2{font-size:25px;letter-spacing:-.6px}
+.section-head a{font-size:12px;color:var(--green);font-weight:800}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.news-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:.2s}
+.news-card:hover{transform:translateY(-4px);border-color:#7f9d52}
+.news-card img{width:100%;height:190px;object-fit:cover;display:block}
+.card-body{padding:17px}
+.category{font-size:10px;color:var(--green);font-weight:900;letter-spacing:1px}
+.news-card h3{font-size:18px;line-height:1.35;margin:10px 0}
+.news-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.meta{font-size:10px;color:#8492a1;margin-top:14px}
+.players{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.player{height:250px;position:relative;overflow:hidden;border-radius:9px;background:var(--panel)}
+.player:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 70%)}
+.player div{position:absolute;bottom:16px;left:13px;z-index:2}
+.player h3{font-size:17px}
+.player p{font-size:10px;color:#c1cbd5;margin-top:4px}
+.comps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.comp{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:19px;display:flex;align-items:center;gap:14px}
+.comp .emoji{font-size:28px}
+.comp h3{font-size:15px}
+.comp p{font-size:11px;color:var(--muted);margin-top:5px}
+.transfer{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.transfer-box{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.transfer-box h3{font-size:19px;margin-bottom:12px}
+.transfer-box p{font-size:13px;color:var(--muted);line-height:1.7}
+.note{background:#17221b;border-left:3px solid var(--green);padding:13px;margin-top:14px;font-size:11px;color:#c5d6c4;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:40px 0;margin-top:30px}
+.footer-grid{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer p{font-size:12px;color:var(--muted);margin-top:12px}
+footer .links{display:flex;gap:17px;flex-wrap:wrap;font-size:12px;color:#b8c3cf}
+@media(max-width:800px){
+nav{display:none;position:absolute;top:78px;left:0;right:0;background:#101923;padding:20px;flex-direction:column;align-items:flex-start}
+nav.open{display:flex}
+.mobilemenu{display:block}
+.hero-grid{grid-template-columns:1fr}
+.hero-main{height:380px}
+.hero-side{grid-template-columns:1fr 1fr;grid-template-rows:180px}
+.news-grid{grid-template-columns:repeat(2,1fr)}
+.players{grid-template-columns:repeat(3,1fr)}
+.comps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+.hero-main{height:360px}
+.hero-content{left:18px;bottom:20px}
+.hero h1{font-size:31px}
+.hero-side{grid-template-columns:1fr;grid-template-rows:170px 170px}
+.news-grid{grid-template-columns:1fr}
+.players{grid-template-columns:repeat(2,1fr)}
+.player{height:220px}
+.comps{grid-template-columns:1fr}
+.transfer{grid-template-columns:1fr}
+.section-head h2{font-size:21px}
+}
+</style>
 </head>
 <body>
+<div class="topline"></div>
+<header>
+<div class="container head">
+<a href="#" class="logo">FÚTBOL<span>360</span><small>EL FÚTBOL SIN FRONTERAS</small></a>
+<nav id="nav">
+<a href="#noticias">NOTICIAS</a>
+<a href="#jugadores">JUGADORES</a>
+<a href="#competiciones">COMPETICIONES</a>
+<a href="#fichajes">FICHAJES</a>
+<a href="#sobre">NOSOTROS</a>
+</nav>
+<button class="mobilemenu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Abrir menú">☰</button>
+</div>
+</header>
+<div class="leagues">
+<div class="container">
+<a href="#competiciones">🇪🇸 LALIGA</a>
+<a href="#competiciones">🏴 PREMIER LEAGUE</a>
+<a href="#competiciones">🇮🇹 SERIE A</a>
+<a href="#competiciones">🇩🇪 BUNDESLIGA</a>
+<a href="#competiciones">🇫🇷 LIGUE 1</a>
+<a href="#competiciones">🏆 CHAMPIONS LEAGUE</a>
+<a href="#competiciones">🌍 EUROPA</a>
+</div>
+</div>
+<main>
+<div class="container">
+<div class="hero">
+<div class="section-label">✦ EL MUNDO DEL FÚTBOL, EN UN SOLO LUGAR</div>
+<div class="hero-grid">
+<article class="hero-main">
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=85" alt="Estadio de fútbol iluminado">
+<div class="hero-content">
+<span class="tag">PORTADA · FÚTBOL INTERNACIONAL</span>
+<h1>La pasión por el fútbol nunca se detiene.</h1>
+<p>Noticias, estrellas, grandes competiciones y todo lo que sucede dentro y fuera del terreno de juego.</p>
+</div>
+</article>
+<div class="hero-side">
+<article class="story">
+<img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&q=80" alt="Partido de fútbol">
+<div class="story-content"><small>ANÁLISIS</small><h2>Las grandes ligas europeas, protagonistas de cada jornada</h2></div>
+</article>
+<article class="story">
+<img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=800&q=80" alt="Balón de fútbol">
+<div class="story-content"><small>CHAMPIONS LEAGUE</small><h2>El camino hacia la gloria europea</h2></div>
+</article>
+</div>
+</div>
+</div>
 
-  <header>
-    <h2>TeoGiweb</h2>
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#sobre">Sobre mí</a>
-    </nav>
-  </header>
+<section id="noticias">
+<div class="section-head"><h2>Última hora y actualidad</h2><a href="#noticias">VER TODAS →</a></div>
+<div class="news-grid">
+<article class="news-card">
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=700&q=80" alt="Estadio de fútbol">
+<div class="card-body"><span class="category">LALIGA</span><h3>La lucha por el campeonato entra en una nueva fase</h3><p>Repasamos las claves de la temporada y los equipos que aspiran a lo más alto.</p><div class="meta">ANÁLISIS · CONTENIDO EDITORIAL</div></div>
+</article>
+<article class="news-card">
+<img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=700&q=80" alt="Fútbol europeo">
+<div class="card-body"><span class="category">PREMIER LEAGUE</span><h3>La competición inglesa y su enorme nivel competitivo</h3><p>Los clubes ingleses vuelven a protagonizar una de las ligas más seguidas del planeta.</p><div class="meta">INTERNACIONAL · CONTENIDO EDITORIAL</div></div>
+</article>
+<article class="news-card">
+<img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=700&q=80" alt="Balón de fútbol">
+<div class="card-body"><span class="category">CHAMPIONS LEAGUE</span><h3>Los grandes aspirantes a conquistar Europa</h3><p>Un repaso a los equipos que buscan hacer historia en la máxima competición continental.</p><div class="meta">EUROPA · CONTENIDO EDITORIAL</div></div>
+</article>
+</div>
+</section>
 
-  <main id="inicio">
-    <div class="content">
-      <div class="tag">Mi primer proyecto en GitHub</div>
-      <h1>Las ideas se convierten en <span>realidad.</span></h1>
-      <p id="sobre">
-        Bienvenido a mi primera página web.
-        Estoy aprendiendo a desarrollar proyectos
-        utilizando HTML, CSS y GitHub.
-      </p>
-      <a class="button" href="mailto:hola@ejemplo.com">
-        Contactar
-      </a>
-    </div>
-  </main>
+<section id="jugadores">
+<div class="section-head"><h2>Las estrellas del fútbol</h2><a href="#jugadores">ESPECIAL JUGADORES →</a></div>
+<div class="players">
+<a class="player" href="#jugadores"><img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500&q=80" alt="Futbolista en el campo"><div><h3>Mbappé</h3><p>REAL MADRID</p></div></a>
+<a class="player" href="#jugadores"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=500&q=80" alt="Fútbol"><div><h3>Lamine Yamal</h3><p>FC BARCELONA</p></div></a>
+<a class="player" href="#jugadores"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=500&q=80" alt="Partido"><div><h3>Haaland</h3><p>MANCHESTER CITY</p></div></a>
+<a class="player" href="#jugadores"><img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=500&q=80" alt="Balón"><div><h3>Bellingham</h3><p>REAL MADRID</p></div></a>
+<a class="player" href="#jugadores"><img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500&q=80" alt="Campo de fútbol"><div><h3>Vinícius Jr.</h3><p>REAL MADRID</p></div></a>
+</div>
+<p style="color:var(--muted);font-size:11px;margin-top:15px">Sección de demostración. Las fichas individuales y sus estadísticas se incorporarán en próximas versiones.</p>
+</section>
 
-  <footer>
-    © 2026 TeoGiweb · Mi primera página web
-  </footer>
+<section id="competiciones">
+<div class="section-head"><h2>Todas las competiciones</h2><a href="#competiciones">EXPLORAR →</a></div>
+<div class="comps">
+<div class="comp"><span class="emoji">🇪🇸</span><div><h3>LaLiga</h3><p>Primera división española</p></div></div>
+<div class="comp"><span class="emoji">🏴</span><div><h3>Premier League</h3><p>Fútbol inglés</p></div></div>
+<div class="comp"><span class="emoji">🇮🇹</span><div><h3>Serie A</h3><p>Fútbol italiano</p></div></div>
+<div class="comp"><span class="emoji">🇩🇪</span><div><h3>Bundesliga</h3><p>Fútbol alemán</p></div></div>
+<div class="comp"><span class="emoji">🇫🇷</span><div><h3>Ligue 1</h3><p>Fútbol francés</p></div></div>
+<div class="comp"><span class="emoji">🏆</span><div><h3>Champions League</h3><p>La élite europea</p></div></div>
+<div class="comp"><span class="emoji">🌍</span><div><h3>Europa League</h3><p>Competición europea</p></div></div>
+<div class="comp"><span class="emoji">🌐</span><div><h3>Fútbol internacional</h3><p>Selecciones y torneos</p></div></div>
+<div class="comp"><span class="emoji">🏅</span><div><h3>Conference League</h3><p>Fútbol europeo</p></div></div>
+</div>
+</section>
 
+<section id="fichajes">
+<div class="section-head"><h2>Mercado de fichajes</h2><span class="category">ESPECIAL</span></div>
+<div class="transfer">
+<div class="transfer-box"><h3>🔄 Rumores y movimientos</h3><p>Seguimiento de rumores, negociaciones y operaciones del mercado internacional.</p><div class="note">Los rumores se distinguirán siempre de los fichajes oficialmente confirmados.</div></div>
+<div class="transfer-box"><h3>📋 Fichajes confirmados</h3><p>Un espacio para consultar las operaciones oficiales de los clubes de las principales ligas europeas.</p><div class="note">La información se actualizará al conectar fuentes de datos verificadas.</div></div>
+</div>
+</section>
+</div>
+</main>
+<footer id="sobre">
+<div class="container footer-grid">
+<div><a href="#" class="logo">FÚTBOL<span>360</span></a><p>El fútbol sin fronteras.</p></div>
+<div class="links"><a href="#noticias">Noticias</a><a href="#jugadores">Jugadores</a><a href="#competiciones">Competiciones</a><a href="#fichajes">Fichajes</a></div>
+</div>
+<div class="container"><p>© 2026 Fútbol360. Proyecto editorial independiente. Contenido de demostración; no representa noticias ni resultados en directo.</p></div>
+</footer>
+<script>
+document.querySelectorAll('nav a').forEach(a=>{
+a.addEventListener('click',()=>{
+document.getElementById('nav').classList.remove('open');
+});
+});
+</script>
 </body>
 </html>
-
