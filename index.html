@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi primera web</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #26304a;
+    }
+
+    header h2 {
+      color: #8b9cff;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .content {
+      max-width: 750px;
+    }
+
+    .tag {
+      color: #a5b4fc;
+      background: #20294b;
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 30px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: #8b9cff;
+    }
+
+    p {
+      color: #aab3c8;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #6577ff;
+      color: white;
+      text-decoration: none;
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #75809b;
+      border-top: 1px solid #26304a;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>TeoGiweb</h2>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre">Sobre mí</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <div class="content">
+      <div class="tag">Mi primer proyecto en GitHub</div>
+      <h1>Las ideas se convierten en <span>realidad.</span></h1>
+      <p id="sobre">
+        Bienvenido a mi primera página web.
+        Estoy aprendiendo a desarrollar proyectos
+        utilizando HTML, CSS y GitHub.
+      </p>
+      <a class="button" href="mailto:hola@ejemplo.com">
+        Contactar
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 TeoGiweb · Mi primera página web
+  </footer>
+
+</body>
+</html>
+
